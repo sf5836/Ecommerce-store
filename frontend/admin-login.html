@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova Admin Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body admin-login-body">
+  <div class="admin-shell">
+    <section class="admin-login-screen" id="loginScreen">
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="bg-blob blob-a" aria-hidden="true"></div>
+      <div class="bg-blob blob-b" aria-hidden="true"></div>
+
+      <div class="login-panel login-card">
+        <div class="login-card-top">
+          <div>
+            <p class="eyebrow">Admin sign in</p>
+            <h2>Welcome back</h2>
+          </div>
+          <div class="status-chip">Authorized only</div>
+        </div>
+
+        <p class="login-copy">Use your admin email and password to enter the dashboard.</p>
+
+        <div class="hint-row">
+          <span>admin@technova.local</span>
+          <span>Admin123!</span>
+        </div>
+
+        <div class="field-group">
+          <label for="email">Email Address</label>
+          <div class="field-wrap">
+            <span class="field-icon">✉</span>
+            <input id="email" type="email" placeholder="admin@technova.local" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <div class="field-wrap">
+            <span class="field-icon">◔</span>
+            <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" />
+          </div>
+        </div>
+
+        <div class="login-row">
+          <label class="remember-me"><input type="checkbox" checked /> Keep me signed in</label>
+          <a href="index.html">Back to store</a>
+        </div>
+
+        <div class="error-msg" id="authMsg"></div>
+
+        <button class="primary-btn" id="loginBtn" type="button">
+          <span id="loginBtnText">Sign In to Dashboard</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <p class="small-note">Protected by JWT and admin role checks.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin-login.js"></script>
+</body>
+</html>

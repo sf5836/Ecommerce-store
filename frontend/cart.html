@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova — Cart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,229,255,0.12), transparent 30%),
+        radial-gradient(circle at top right, rgba(255,60,110,0.10), transparent 24%),
+        #070b14;
+      color: #e5eefc;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .cart-page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 40px 0 72px;
+    }
+    .cart-hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .cart-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #7dd3fc;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .cart-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 7vw, 84px);
+      line-height: 0.9;
+      margin: 0;
+    }
+    .cart-subtitle {
+      color: rgba(229,238,252,0.72);
+      max-width: 60ch;
+      margin-top: 12px;
+    }
+    .cart-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cart-link,
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.25);
+      background: rgba(15,23,42,0.8);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cart-btn.primary {
+      background: linear-gradient(135deg, #00e5ff, #a855f7);
+      border: none;
+      color: #06111f;
+    }
+    .cart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .cart-panel {
+      background: rgba(7,11,20,0.78);
+      border: 1px solid rgba(148,163,184,0.16);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.24);
+      backdrop-filter: blur(16px);
+    }
+    .cart-empty {
+      text-align: center;
+      padding: 40px 18px;
+      color: rgba(229,238,252,0.78);
+    }
+    .cart-empty h2 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+    .cart-items {
+      display: grid;
+      gap: 14px;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(15,23,42,0.72);
+      border: 1px solid rgba(148,163,184,0.12);
+    }
+    .cart-thumb {
+      width: 92px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #0b1220;
+    }
+    .cart-item h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+    .cart-meta {
+      color: rgba(229,238,252,0.68);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .cart-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(148,163,184,0.18);
+      background: rgba(2,6,23,0.5);
+      border-radius: 999px;
+      padding: 6px;
+    }
+    .qty-control button,
+    .remove-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .qty-control button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .qty-value {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .remove-btn {
+      color: #fca5a5;
+    }
+    .cart-summary {
+      position: sticky;
+      top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      color: rgba(229,238,252,0.88);
+      border-bottom: 1px solid rgba(148,163,184,0.12);
+    }
+    .summary-line:last-child {
+      border-bottom: none;
+    }
+    .summary-total {
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .cart-note {
+      color: rgba(229,238,252,0.68);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .cart-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 900px) {
+      .cart-layout { grid-template-columns: 1fr; }
+      .cart-summary { position: static; }
+      .cart-item { grid-template-columns: 72px minmax(0, 1fr); }
+      .cart-actions { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="cart-page">
+    <div class="cart-hero">
+      <div>
+        <div class="cart-kicker">Your Shopping Cart</div>
+        <h1 class="cart-title">Cart</h1>
+        <p class="cart-subtitle">Review the items you added from the storefront or the daily offer. Quantity changes and removals update the backend cart immediately.</p>
+      </div>
+      <div class="cart-actions">
+        <a class="cart-link" href="index.html">Continue Shopping</a>
+        <button class="cart-btn primary" id="clearCartBtn" type="button">Clear Cart</button>
+      </div>
+    </div>
+
+    <div class="cart-layout">
+      <section class="cart-panel">
+        <div class="cart-header-bar">
+          <strong id="cartCountLabel">Cart Items</strong>
+          <span id="cartStatus">Loading cart...</span>
+        </div>
+        <div id="cartEmpty" class="cart-empty" hidden>
+          <h2>Your cart is empty</h2>
+          <p>Add products from the storefront or daily deal to get started.</p>
+          <a class="cart-link" href="index.html">Browse Products</a>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+      </section>
+
+      <aside class="cart-panel cart-summary">
+        <div>
+          <strong>Order Summary</strong>
+          <div class="summary-line"><span>Items</span><span id="summaryItems">0</span></div>
+          <div class="summary-line"><span>Subtotal</span><span id="summarySubtotal">$0.00</span></div>
+          <div class="summary-line summary-total"><span>Total</span><span id="summaryTotal">$0.00</span></div>
+        </div>
+        <button class="cart-btn primary" id="checkoutBtn" type="button">Checkout</button>
+        <p class="cart-note">Checkout is wired as a placeholder. The cart API is already connected, so this page now reflects backend state correctly.</p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <section class="admin-dashboard" id="adminDashboard">
+      <aside class="sidebar" id="adminSidebar">
+        <div class="sidebar-brand">
+          <span class="logo-icon">⬡</span>
+          Tech<span>Nova</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-tab="overview" type="button">
+            <span>Overview</span>
+            <small>stats</small>
+          </button>
+          <button class="nav-item" data-tab="products" type="button">
+            <span>Products</span>
+            <small>catalog</small>
+          </button>
+          <button class="nav-item" data-tab="users" type="button">
+            <span>Users</span>
+            <small>accounts</small>
+          </button>
+          <button class="nav-item" data-tab="orders" type="button">
+            <span>Orders</span>
+            <small>history</small>
+          </button>
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+      </aside>
+
+      <div class="main-panel">
+        <header class="topbar">
+          <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <div>
+            <p class="eyebrow">Admin dashboard</p>
+            <h1 class="topbar-title" id="topbarTitle">Overview</h1>
+          </div>
+          <div class="topbar-user" id="topbarUser">
+            <div class="avatar" id="topbarAvatar">A</div>
+            <div>
+              <strong id="topbarName">Admin</strong>
+              <span>Store operator</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="content">
+          <section class="tab-panel active" id="tab-overview">
+            <div class="stats-grid">
+              <article class="stat-card cyan">
+                <span class="stat-label">Total Products</span>
+                <strong class="stat-value" id="statProducts">—</strong>
+                <span class="stat-caption">Catalog items in database</span>
+              </article>
+              <article class="stat-card pink">
+                <span class="stat-label">Featured Products</span>
+                <strong class="stat-value" id="statFeatured">—</strong>
+                <span class="stat-caption">Marked as featured</span>
+              </article>
+              <article class="stat-card green">
+                <span class="stat-label">Low Stock</span>
+                <strong class="stat-value" id="statLowStock">—</strong>
+                <span class="stat-caption">Items below 10 units</span>
+              </article>
+              <article class="stat-card cyan">
+                <span class="stat-label">Registered Users</span>
+                <strong class="stat-value" id="statUsers">—</strong>
+                <span class="stat-caption">Customer accounts</span>
+              </article>
+              <article class="stat-card pink">
+                <span class="stat-label">Placed Orders</span>
+                <strong class="stat-value" id="statOrders">—</strong>
+                <span class="stat-caption">Order records in system</span>
+              </article>
+            </div>
+
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Snapshot</p>
+                <h2>Recent products</h2>
+              </div>
+              <button class="ghost-btn" id="refreshOverview" type="button">Refresh</button>
+            </div>
+
+            <div class="table-shell" id="overviewProducts">
+              <div class="empty-state">Loading products...</div>
+            </div>
+          </section>
+
+          <section class="tab-panel" id="tab-products" hidden>
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Catalog</p>
+                <h2>Product manager</h2>
+              </div>
+              <div class="toolbar">
+                <div class="search-box">
+                  <span>⌕</span>
+                  <input id="productSearch" type="search" placeholder="Search products..." />
+                </div>
+                <button class="ghost-btn" id="refreshProducts" type="button">Refresh</button>
+              </div>
+            </div>
+
+            <div class="layout-grid">
+              <section class="card form-card">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">New item</p>
+                    <h3>Add product</h3>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label for="p_name">Product Name</label>
+                    <input id="p_name" type="text" placeholder="e.g. Galaxy S25 Ultra" />
+                  </div>
+                  <div class="field-group">
+                    <label for="p_brand">Brand</label>
+                    <select id="p_brand">
+                      <option value="">Select brand</option>
+                      <option value="apple">Apple</option>
+                      <option value="samsung">Samsung</option>
+                      <option value="sony">Sony</option>
+                      <option value="dell">Dell</option>
+                      <option value="lenovo">Lenovo</option>
+                      <option value="asus">Asus</option>
+                      <option value="jbl">JBL</option>
+                      <option value="oneplus">OnePlus</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="p_category">Category</label>
+                    <select id="p_category">
+                      <option value="smartphones">Smartphones</option>
+                      <option value="laptops">Laptops</option>
+                      <option value="audio">Audio</option>
+                      <option value="cameras">Cameras</option>
+                      <option value="wearables">Wearables</option>
+                      <option value="gaming">Gaming</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="p_badge">Badge</label>
+                    <select id="p_badge">
+                      <option value="">None</option>
+                      <option value="New">New</option>
+                      <option value="Hot">Hot</option>
+                      <option value="Sale">Sale</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="p_price">Price ($)</label>
+                    <input id="p_price" type="number" placeholder="999" />
+                  </div>
+                  <div class="field-group">
+                    <label for="p_oldPrice">Old Price ($)</label>
+                    <input id="p_oldPrice" type="number" placeholder="1199" />
+                  </div>
+                  <div class="field-group">
+                    <label for="p_stock">Stock</label>
+                    <input id="p_stock" type="number" value="10" placeholder="10" />
+                  </div>
+                  <div class="field-group">
+                    <label for="p_discount">Discount %</label>
+                    <input id="p_discount" type="number" value="0" placeholder="0" />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="p_images">Image URLs</label>
+                  <input id="p_images" type="text" placeholder="https://... , https://..." />
+                </div>
+
+                <div class="field-group">
+                  <label for="p_description">Description</label>
+                  <textarea id="p_description" rows="4" placeholder="Product description..."></textarea>
+                </div>
+
+                <div class="switch-row">
+                  <label><input type="checkbox" id="p_isFeatured" /> Featured product</label>
+                  <label><input type="checkbox" id="p_isDeal" /> Deal of the day</label>
+                </div>
+
+                <div class="form-actions">
+                  <div class="form-actions-top">
+                    <div class="error-msg" id="createMsg"></div>
+                    <span class="edit-indicator" id="editIndicator" hidden>Editing product</span>
+                  </div>
+                  <div class="form-actions-row">
+                    <button class="ghost-btn" id="cancelEditBtn" type="button" hidden>Cancel edit</button>
+                    <button class="primary-btn full" id="createBtn" type="button">
+                      <span id="createBtnLabel">Create product</span>
+                      <span class="btn-arrow">+</span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card table-card">
+                <div class="card-head inline">
+                  <div>
+                    <p class="eyebrow">Inventory</p>
+                    <h3>Product list</h3>
+                  </div>
+                  <span class="mini-pill" id="productCountBadge">0 items</span>
+                </div>
+
+                <div class="table-shell" id="productsTableWrap">
+                  <div class="empty-state">Loading products...</div>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="tab-panel" id="tab-users" hidden>
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Accounts</p>
+                <h2>Registered users</h2>
+              </div>
+              <button class="ghost-btn" id="refreshUsers" type="button">Refresh</button>
+            </div>
+            <div class="card table-card">
+              <div class="card-head inline">
+                <div>
+                  <p class="eyebrow">Customer base</p>
+                  <h3>User list</h3>
+                </div>
+                <span class="mini-pill" id="userCountBadge">0 users</span>
+              </div>
+              <div class="table-shell" id="usersTableWrap">
+                <div class="empty-state">Loading users...</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-panel" id="tab-orders" hidden>
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Orders</p>
+                <h2>Placed orders</h2>
+              </div>
+              <button class="ghost-btn" id="refreshOrders" type="button">Refresh</button>
+            </div>
+            <div class="card table-card">
+              <div class="card-head inline">
+                <div>
+                  <p class="eyebrow">Fulfillment queue</p>
+                  <h3>Order list</h3>
+                </div>
+                <span class="mini-pill" id="orderCountBadge">0 orders</span>
+              </div>
+              <div class="table-shell" id="ordersTableWrap">
+                <div class="empty-state">Loading orders...</div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova — My Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,229,255,0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(255,60,110,0.10), transparent 28%),
+        #070b14;
+      color: #e5eefc;
+      min-height: 100vh;
+    }
+    .profile-page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 40px 0 72px;
+    }
+    .profile-hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .profile-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #7dd3fc;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .profile-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 7vw, 84px);
+      line-height: 0.9;
+      margin: 0;
+    }
+    .profile-subtitle {
+      color: rgba(229,238,252,0.72);
+      max-width: 64ch;
+      margin-top: 12px;
+    }
+    .profile-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .profile-link,
+    .profile-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.25);
+      background: rgba(15,23,42,0.8);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .profile-btn.primary {
+      background: linear-gradient(135deg, #00e5ff, #a855f7);
+      border: none;
+      color: #06111f;
+    }
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .profile-panel {
+      background: rgba(7,11,20,0.78);
+      border: 1px solid rgba(148,163,184,0.16);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.24);
+      backdrop-filter: blur(16px);
+    }
+    .profile-card {
+      display: grid;
+      gap: 12px;
+    }
+    .profile-avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 26px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #00e5ff, #a855f7);
+      color: #06111f;
+      font-size: 34px;
+      font-weight: 800;
+    }
+    .profile-name {
+      font-size: 30px;
+      margin: 0;
+    }
+    .profile-meta {
+      color: rgba(229,238,252,0.72);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .history-list {
+      display: grid;
+      gap: 12px;
+    }
+    .history-item {
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(15,23,42,0.72);
+      border: 1px solid rgba(148,163,184,0.12);
+    }
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+      flex-wrap: wrap;
+    }
+    .history-id {
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .history-status {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(255,255,255,0.08);
+    }
+    .history-items {
+      display: grid;
+      gap: 6px;
+      color: rgba(229,238,252,0.84);
+      font-size: 14px;
+    }
+    .history-empty {
+      text-align: center;
+      padding: 40px 18px;
+      color: rgba(229,238,252,0.76);
+    }
+    .history-empty h2 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+    .status-msg {
+      min-height: 24px;
+      color: #7dd3fc;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) {
+      .profile-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-page">
+    <div class="profile-hero">
+      <div>
+        <div class="profile-kicker">Your account</div>
+        <h1 class="profile-title">Profile</h1>
+        <p class="profile-subtitle">Your completed and pending orders appear here. The list comes from the backend order history so the account view stays in sync with what you actually bought.</p>
+      </div>
+      <div class="profile-actions">
+        <a class="profile-link" href="index.html">Shop more</a>
+        <a class="profile-link" href="cart.html">Back to cart</a>
+      </div>
+    </div>
+
+    <div class="profile-layout">
+      <aside class="profile-panel profile-card">
+        <div class="profile-avatar" id="profileAvatarBox">U</div>
+        <div>
+          <h2 class="profile-name" id="profileUserName">User</h2>
+          <div class="profile-meta" id="profileUserMeta">Loading account details...</div>
+        </div>
+        <div class="profile-meta">
+          Order history is ordered newest first. Once the admin marks an order as done, it remains visible here as part of your history.
+        </div>
+        <button class="profile-btn primary" id="logoutBtn" type="button">Logout</button>
+      </aside>
+
+      <section class="profile-panel">
+        <div class="status-msg" id="profileStatus">Loading your orders...</div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

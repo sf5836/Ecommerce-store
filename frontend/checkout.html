@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova — Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,229,255,0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(168,85,247,0.12), transparent 28%),
+        #070b14;
+      color: #e5eefc;
+      min-height: 100vh;
+    }
+    .checkout-page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 40px 0 72px;
+    }
+    .checkout-hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .checkout-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #7dd3fc;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .checkout-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 7vw, 84px);
+      line-height: 0.9;
+      margin: 0;
+    }
+    .checkout-subtitle {
+      color: rgba(229,238,252,0.72);
+      max-width: 58ch;
+      margin-top: 12px;
+    }
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .checkout-panel {
+      background: rgba(7,11,20,0.78);
+      border: 1px solid rgba(148,163,184,0.16);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.24);
+      backdrop-filter: blur(16px);
+    }
+    .section-heading {
+      font-size: 18px;
+      margin: 0 0 16px;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      font-size: 13px;
+      color: rgba(229,238,252,0.8);
+      font-weight: 600;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.18);
+      background: rgba(15,23,42,0.72);
+      color: #fff;
+      padding: 12px 14px;
+      font: inherit;
+      outline: none;
+    }
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .checkout-summary {
+      position: sticky;
+      top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      color: rgba(229,238,252,0.88);
+      border-bottom: 1px solid rgba(148,163,184,0.12);
+    }
+    .summary-total {
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .checkout-items {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .checkout-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(15,23,42,0.72);
+      border: 1px solid rgba(148,163,184,0.12);
+    }
+    .checkout-thumb {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #0b1220;
+      flex: 0 0 auto;
+    }
+    .checkout-item strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+    .checkout-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.22);
+      background: rgba(15,23,42,0.8);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #00e5ff, #a855f7);
+      border: none;
+      color: #07111f;
+      width: 100%;
+    }
+    .notice {
+      color: rgba(229,238,252,0.72);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+    .status {
+      min-height: 24px;
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+    @media (max-width: 900px) {
+      .checkout-grid { grid-template-columns: 1fr; }
+      .checkout-summary { position: static; }
+      .field-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="checkout-page">
+    <div class="checkout-hero">
+      <div>
+        <div class="checkout-kicker">Secure Checkout</div>
+        <h1 class="checkout-title">Checkout</h1>
+        <p class="checkout-subtitle">Confirm your shipping details and place the order. This page creates the order from your current backend cart and clears the cart after success.</p>
+      </div>
+      <div class="checkout-actions">
+        <a class="btn-secondary" href="cart.html">Back to Cart</a>
+        <a class="btn-secondary" href="index.html">Continue Shopping</a>
+      </div>
+    </div>
+
+    <div class="checkout-grid">
+      <section class="checkout-panel">
+        <h2 class="section-heading">Shipping Details</h2>
+        <form id="checkoutForm">
+          <div class="field-grid">
+            <div class="field">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" name="fullName" type="text" required />
+            </div>
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" required />
+            </div>
+            <div class="field">
+              <label for="paymentMethod">Payment Method</label>
+              <select id="paymentMethod" name="paymentMethod">
+                <option value="cash">Cash on Delivery</option>
+                <option value="card">Card Payment</option>
+                <option value="bank">Bank Transfer</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" required></textarea>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="city">City</label>
+              <input id="city" name="city" type="text" required />
+            </div>
+            <div class="field">
+              <label for="state">State</label>
+              <input id="state" name="state" type="text" />
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="postalCode">Postal Code</label>
+              <input id="postalCode" name="postalCode" type="text" />
+            </div>
+            <div class="field">
+              <label for="country">Country</label>
+              <input id="country" name="country" type="text" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">Order Notes</label>
+            <textarea id="notes" name="notes" placeholder="Delivery instructions or special notes..."></textarea>
+          </div>
+          <div class="status" id="checkoutStatus"></div>
+          <button class="btn-primary" type="submit" id="placeOrderBtn">Place Order</button>
+        </form>
+        <p class="notice">You must be signed in to place an order. If the backend returns 401, you will be redirected to login.</p>
+      </section>
+
+      <aside class="checkout-panel checkout-summary">
+        <div>
+          <strong>Order Summary</strong>
+          <div class="summary-line"><span>Items</span><span id="summaryItems">0</span></div>
+          <div class="summary-line"><span>Subtotal</span><span id="summarySubtotal">$0.00</span></div>
+          <div class="summary-line"><span>Shipping</span><span id="summaryShipping">$0.00</span></div>
+          <div class="summary-line"><span>Tax</span><span id="summaryTax">$0.00</span></div>
+          <div class="summary-line summary-total"><span>Total</span><span id="summaryTotal">$0.00</span></div>
+        </div>
+        <div id="checkoutItems" class="checkout-items"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

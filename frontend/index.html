@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova — Next-Gen Gadgets</title>
+
+  <!-- Google Fonts: Bebas Neue (display) + Outfit (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon">⬡</span>
+        Tech<span class="logo-accent">Nova</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li><a href="#categories" class="nav-link">Categories</a></li>
+        <li><a href="#deal" class="nav-link">Deals</a></li>
+        <li><a href="#footer" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="nav-icon-btn cart-btn" id="cartButton" aria-label="Cart" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge">3</span>
+        </button>
+        <div class="auth-nav" id="authNavWrap">
+          <a href="login.html" class="btn-login" id="signInLink">Sign In</a>
+          <button class="btn-login auth-profile-btn" id="profileButton" type="button" hidden aria-label="Account menu">
+            <span class="profile-avatar" id="profileAvatar">U</span>
+            <span class="auth-profile-text">Profile</span>
+          </button>
+          <div class="auth-menu" id="profileMenu" hidden>
+            <div class="auth-menu-head">
+              <strong id="profileName">User</strong>
+              <span>Signed in</span>
+            </div>
+            <a class="auth-menu-item" href="profile.html">My Profile</a>
+            <button type="button" class="auth-menu-item" id="logoutBtn">Logout</button>
+          </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section class="hero" id="hero">
+
+    <!-- Video Background -->
+    <div class="hero-video-wrapper">
+      <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="images/hero-poster.jpg"
+      >
+        <!--
+          PUT YOUR VIDEO FILE HERE.
+          Recommended: place a file called hero.mp4 inside the /videos/ folder.
+          Example sources below — replace with your actual file.
+        -->
+        <source src="videos/hero.mp4" type="video/mp4" />
+        <!-- Fallback if no video: the poster image will show -->
+      </video>
+      <!-- Dark overlay to dim the video and make text readable -->
+      <div class="hero-overlay"></div>
+    </div>
+
+    <!-- Animated particles (pure CSS dots) -->
+    <div class="hero-particles" aria-hidden="true">
+      <span class="particle p1"></span>
+      <span class="particle p2"></span>
+      <span class="particle p3"></span>
+      <span class="particle p4"></span>
+      <span class="particle p5"></span>
+      <span class="particle p6"></span>
+    </div>
+
+    <!-- Scrolling side text (decorative) -->
+    <div class="hero-side-text" aria-hidden="true">TECHNOLOGY &nbsp;·&nbsp; INNOVATION &nbsp;·&nbsp; FUTURE &nbsp;·&nbsp;</div>
+
+    <!-- Main hero content -->
+    <div class="hero-content">
+
+      <div class="hero-badge animate-fade-up" style="--delay: 0.1s">
+        <span class="badge-dot"></span>
+        New Arrivals 2025
+      </div>
+
+      <h1 class="hero-title animate-fade-up" style="--delay: 0.25s">
+        <span class="title-line">The Future</span>
+        <span class="title-line title-accent">Of Gadgets</span>
+        <span class="title-line">Is Here.</span>
+      </h1>
+
+      <p class="hero-subtitle animate-fade-up" style="--delay: 0.45s">
+        Explore next-generation tech — from AI-powered wearables<br />
+        to ultra-thin laptops and pro-grade audio gear.
+      </p>
+
+      <div class="hero-cta animate-fade-up" style="--delay: 0.6s">
+        <a href="#products" class="btn-primary">
+          Shop Now
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="#categories" class="btn-secondary">
+          View Categories
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="hero-stats animate-fade-up" style="--delay: 0.75s">
+        <div class="stat">
+          <span class="stat-num">50K+</span>
+          <span class="stat-label">Happy Customers</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">2K+</span>
+          <span class="stat-label">Products</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">120+</span>
+          <span class="stat-label">Brands</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator animate-fade-up" style="--delay: 1s" aria-label="Scroll down">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line">
+        <div class="scroll-dot"></div>
+      </div>
+    </div>
+
+  </section>
+  <!-- END HERO -->
+
+  <!-- ============================================================
+       SECTION 03 — MARQUEE BRANDS BAR
+  ============================================================ -->
+  <section class="brands-section" id="brands">
+
+    <div class="brands-header">
+      <span class="brands-label">Trusted Brands We Carry</span>
+    </div>
+
+    <!-- Top marquee row — scrolls LEFT -->
+    <div class="marquee-wrapper">
+      <div class="marquee-fade-left"  aria-hidden="true"></div>
+      <div class="marquee-fade-right" aria-hidden="true"></div>
+
+      <div class="marquee-track" id="marqueeTop">
+        <div class="marquee-inner">
+
+          <div class="brand-item">
+            <span class="brand-icon">⬡</span>
+            <span class="brand-name">Apple</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◈</span>
+            <span class="brand-name">Samsung</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◉</span>
+            <span class="brand-name">Sony</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◬</span>
+            <span class="brand-name">JBL</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">⬟</span>
+            <span class="brand-name">Dell</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◈</span>
+            <span class="brand-name">HP</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◉</span>
+            <span class="brand-name">Lenovo</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◬</span>
+            <span class="brand-name">Asus</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">⬡</span>
+            <span class="brand-name">OnePlus</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">⬟</span>
+            <span class="brand-name">Xiaomi</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◈</span>
+            <span class="brand-name">Realme</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◉</span>
+            <span class="brand-name">Oppo</span>
+          </div>
+
+          <!-- Duplicate set for seamless infinite loop -->
+          <div class="brand-item">
+            <span class="brand-icon">⬡</span>
+            <span class="brand-name">Apple</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◈</span>
+            <span class="brand-name">Samsung</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◉</span>
+            <span class="brand-name">Sony</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◬</span>
+            <span class="brand-name">JBL</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">⬟</span>
+            <span class="brand-name">Dell</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◈</span>
+            <span class="brand-name">HP</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◉</span>
+            <span class="brand-name">Lenovo</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◬</span>
+            <span class="brand-name">Asus</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">⬡</span>
+            <span class="brand-name">OnePlus</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">⬟</span>
+            <span class="brand-name">Xiaomi</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◈</span>
+            <span class="brand-name">Realme</span>
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">◉</span>
+            <span class="brand-name">Oppo</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom marquee row — scrolls RIGHT (reversed) -->
+    <div class="marquee-wrapper marquee-wrapper-reverse">
+      <div class="marquee-fade-left"  aria-hidden="true"></div>
+      <div class="marquee-fade-right" aria-hidden="true"></div>
+
+      <div class="marquee-track">
+        <div class="marquee-inner marquee-reverse">
+
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Oppo</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Realme</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Xiaomi</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">OnePlus</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Asus</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Lenovo</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">HP</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Dell</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">JBL</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Sony</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Samsung</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Apple</span>
+            <span class="brand-dot">·</span>
+          </div>
+
+          <!-- Duplicate for seamless loop -->
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Oppo</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Realme</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Xiaomi</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">OnePlus</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Asus</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Lenovo</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">HP</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Dell</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">JBL</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Sony</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Samsung</span>
+            <span class="brand-dot">·</span>
+          </div>
+          <div class="brand-item brand-item-alt">
+            <span class="brand-name">Apple</span>
+            <span class="brand-dot">·</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <!-- END BRANDS -->
+
+  <!-- ============================================================
+       SECTION 04 — FEATURED CATEGORIES
+  ============================================================ -->
+  <section class="categories-section" id="categories">
+
+    <div class="section-header">
+      <div class="section-tag">
+        <span class="tag-dot"></span>
+        Browse By Category
+      </div>
+      <h2 class="section-title">
+        Find Your <span class="text-accent">Perfect</span> Gadget
+      </h2>
+      <p class="section-subtitle">
+        From flagship smartphones to pro audio gear — every category built for tech lovers.
+      </p>
+    </div>
+
+    <div class="categories-grid">
+
+      <!-- Card 1 — Smartphones (large card) -->
+      <div class="cat-card cat-card-large tilt-card" data-category="smartphones">
+        <div class="cat-card-bg" style="--cat-color: #00e5ff;"></div>
+        <div class="cat-glow" style="--cat-color: #00e5ff;"></div>
+        <div class="cat-pattern" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="cat-icon-wrap">
+            <img src="images/categories/smartphones.jpg" 
+                alt="Smartphones" 
+                style="width:30px;height:30px;object-fit:contain;filter:brightness(0.8);" />
+        </div>
+        <div class="cat-content">
+          <h3 class="cat-name">Smartphones</h3>
+          <p class="cat-desc">Latest flagships from Apple, Samsung, OnePlus & more</p>
+          <div class="cat-footer">
+            <span class="cat-count">240+ Products</span>
+            <span class="cat-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 — Laptops -->
+      <div class="cat-card tilt-card" data-category="laptops">
+        <div class="cat-card-bg" style="--cat-color: #a855f7;"></div>
+        <div class="cat-glow" style="--cat-color: #a855f7;"></div>
+        <div class="cat-pattern" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="cat-icon-wrap">
+            <img src="images/categories/laptops.jpg" 
+                alt="laptops" 
+                style="width:30px;height:30px;object-fit:contain;filter:brightness(0.8);" />
+        </div>
+        <div class="cat-content">
+          <h3 class="cat-name">Laptops</h3>
+          <p class="cat-desc">Dell, HP, Lenovo, Asus — ultrabooks to workstations</p>
+          <div class="cat-footer">
+            <span class="cat-count">185+ Products</span>
+            <span class="cat-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 — Audio -->
+      <div class="cat-card tilt-card" data-category="audio">
+        <div class="cat-card-bg" style="--cat-color: #ff3c6e;"></div>
+        <div class="cat-glow" style="--cat-color: #ff3c6e;"></div>
+        <div class="cat-pattern" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="cat-icon-wrap">
+            <img src="images/categories/audio.jpg" 
+                alt="Audio" 
+                style="width:30px;height:30px;object-fit:contain;filter:brightness(0.8);" />
+        </div>
+        <div class="cat-content">
+          <h3 class="cat-name">Audio</h3>
+          <p class="cat-desc">JBL, Sony headphones, earbuds & speakers</p>
+          <div class="cat-footer">
+            <span class="cat-count">310+ Products</span>
+            <span class="cat-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 — Cameras -->
+      <div class="cat-card tilt-card" data-category="cameras">
+        <div class="cat-card-bg" style="--cat-color: #f59e0b;"></div>
+        <div class="cat-glow" style="--cat-color: #f59e0b;"></div>
+        <div class="cat-pattern" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="cat-icon-wrap">
+            <img src="images/categories/cameras.jpg" 
+                alt="Cameras" 
+                style="width:30px;height:30px;object-fit:contain;filter:brightness(0.8);" />
+        </div>
+        <div class="cat-content">
+          <h3 class="cat-name">Cameras</h3>
+          <p class="cat-desc">DSLRs, mirrorless, action cams & accessories</p>
+          <div class="cat-footer">
+            <span class="cat-count">120+ Products</span>
+            <span class="cat-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 — Wearables -->
+      <div class="cat-card tilt-card" data-category="wearables">
+        <div class="cat-card-bg" style="--cat-color: #22c55e;"></div>
+        <div class="cat-glow" style="--cat-color: #22c55e;"></div>
+        <div class="cat-pattern" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="cat-icon-wrap">
+            <img src="images/categories/wearables.jpg" 
+                alt="Wearables" 
+                style="width:30px;height:30px;object-fit:contain;filter:brightness(0.8);" />
+        </div>
+        <div class="cat-content">
+          <h3 class="cat-name">Wearables</h3>
+          <p class="cat-desc">Smartwatches, fitness bands & AR glasses</p>
+          <div class="cat-footer">
+            <span class="cat-count">95+ Products</span>
+            <span class="cat-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 — Gaming (large card) -->
+      <div class="cat-card cat-card-large tilt-card" data-category="gaming">
+        <div class="cat-card-bg" style="--cat-color: #f97316;"></div>
+        <div class="cat-glow" style="--cat-color: #f97316;"></div>
+        <div class="cat-pattern" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="cat-icon-wrap">
+            <img src="images/categories/gaming.jpg" 
+                alt="Gaming" 
+                style="width:30px;height:30px;object-fit:contain;filter:brightness(0.8);" />
+        </div>
+        <div class="cat-content">
+          <h3 class="cat-name">Gaming</h3>
+          <p class="cat-desc">Controllers, gaming mice, headsets & RGB gear</p>
+          <div class="cat-footer">
+            <span class="cat-count">275+ Products</span>
+            <span class="cat-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+  <!-- END CATEGORIES -->
+
+  <!-- ============================================================
+       SECTION 05 — FEATURED PRODUCTS SLIDER
+  ============================================================ -->
+  <section class="products-section" id="products">
+
+    <div class="section-header">
+      <div class="section-tag">
+        <span class="tag-dot"></span>
+        Trending Right Now
+      </div>
+      <h2 class="section-title">
+        Featured <span class="text-accent">Products</span>
+      </h2>
+      <p class="section-subtitle">
+        Hand-picked bestsellers — rated by thousands of tech enthusiasts worldwide.
+      </p>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="products-tabs">
+      <button class="prod-tab active" data-filter="all">All</button>
+      <button class="prod-tab" data-filter="smartphones">Phones</button>
+      <button class="prod-tab" data-filter="laptops">Laptops</button>
+      <button class="prod-tab" data-filter="audio">Audio</button>
+      <button class="prod-tab" data-filter="wearables">Wearables</button>
+      <button class="prod-tab" data-filter="gaming">Gaming</button>
+    </div>
+
+    <!-- Swiper Slider -->
+    <div class="swiper products-swiper">
+      <div class="swiper-wrapper">
+
+        <!-- Product 1 -->
+        <div class="swiper-slide">
+          <div class="prod-card" data-cat="smartphones">
+            <div class="prod-badge badge-hot">Hot</div>
+            <button class="prod-wishlist" aria-label="Add to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="prod-image-wrap">
+                <img src="images/products/galaxy-s25.jpg" alt="Samsung Galaxy S25 Ultra" class="prod-img" />
+            </div>
+            <div class="prod-info">
+              <span class="prod-brand">Samsung</span>
+              <h3 class="prod-name">Galaxy S25 Ultra</h3>
+              <div class="prod-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">(2.4k)</span>
+              </div>
+              <div class="prod-footer">
+                <div class="prod-price">
+                  <span class="price-current">$1,199</span>
+                  <span class="price-old">$1,399</span>
+                </div>
+                <button class="btn-add-cart">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="swiper-slide">
+          <div class="prod-card" data-cat="laptops">
+            <div class="prod-badge badge-new">New</div>
+            <button class="prod-wishlist" aria-label="Add to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="prod-image-wrap">
+                <img src="images/products/macbook-pro-m4.jpg" alt="Apple MacBook Pro M4" class="prod-img" />
+            </div>
+            <div class="prod-info">
+              <span class="prod-brand">Apple</span>
+              <h3 class="prod-name">MacBook Pro M4</h3>
+              <div class="prod-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">(3.1k)</span>
+              </div>
+              <div class="prod-footer">
+                <div class="prod-price">
+                  <span class="price-current">$1,999</span>
+                  <span class="price-old">$2,199</span>
+                </div>
+                <button class="btn-add-cart">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="swiper-slide">
+          <div class="prod-card" data-cat="audio">
+            <div class="prod-badge badge-sale">-30%</div>
+            <button class="prod-wishlist" aria-label="Add to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="prod-image-wrap">
+                <img src="images/products/sony-wh1000xm6.jpg" alt="Sony WH-1000XM6" class="prod-img" />
+            </div>
+            <div class="prod-info">
+              <span class="prod-brand">Sony</span>
+              <h3 class="prod-name">WH-1000XM6</h3>
+              <div class="prod-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">(5.8k)</span>
+              </div>
+              <div class="prod-footer">
+                <div class="prod-price">
+                  <span class="price-current">$279</span>
+                  <span class="price-old">$399</span>
+                </div>
+                <button class="btn-add-cart">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="swiper-slide">
+          <div class="prod-card" data-cat="wearables">
+            <div class="prod-badge badge-hot">Hot</div>
+            <button class="prod-wishlist" aria-label="Add to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="prod-image-wrap">
+                <img src="images/products/apple-watch-ultra3.jpg" alt="Apple Watch Ultra 3" class="prod-img" />
+            </div>
+            <div class="prod-info">
+              <span class="prod-brand">Apple</span>
+              <h3 class="prod-name">Apple Watch Ultra 3</h3>
+              <div class="prod-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-count">(1.9k)</span>
+              </div>
+              <div class="prod-footer">
+                <div class="prod-price">
+                  <span class="price-current">$799</span>
+                  <span class="price-old">$899</span>
+                </div>
+                <button class="btn-add-cart">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="swiper-slide">
+          <div class="prod-card" data-cat="gaming">
+            <div class="prod-badge badge-new">New</div>
+            <button class="prod-wishlist" aria-label="Add to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="prod-image-wrap">
+                <img src="images/products/rog-ally-x.jpg" alt="ROG Ally X 2025" class="prod-img" />
+            </div>
+            <div class="prod-info">
+              <span class="prod-brand">Asus</span>
+              <h3 class="prod-name">ROG Ally X 2025</h3>
+              <div class="prod-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">(987)</span>
+              </div>
+              <div class="prod-footer">
+                <div class="prod-price">
+                  <span class="price-current">$699</span>
+                  <span class="price-old">$799</span>
+                </div>
+                <button class="btn-add-cart">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="swiper-slide">
+          <div class="prod-card" data-cat="smartphones">
+            <div class="prod-badge badge-sale">-20%</div>
+            <button class="prod-wishlist" aria-label="Add to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="prod-image-wrap">
+                <img src="images/products/oneplus-13-pro.jpg" alt="OnePlus 13 Pro" class="prod-img" />
+            </div>
+            <div class="prod-info">
+              <span class="prod-brand">OnePlus</span>
+              <h3 class="prod-name">OnePlus 13 Pro</h3>
+              <div class="prod-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-count">(1.2k)</span>
+              </div>
+              <div class="prod-footer">
+                <div class="prod-price">
+                  <span class="price-current">$799</span>
+                  <span class="price-old">$999</span>
+                </div>
+                <button class="btn-add-cart">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="swiper-slide">
+          <div class="prod-card" data-cat="audio">
+            <div class="prod-badge badge-hot">Hot</div>
+            <button class="prod-wishlist" aria-label="Add to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="prod-image-wrap">
+                <img src="images/products/jbl-charge6.jpg" alt="JBL Charge 6" class="prod-img" />
+            </div>
+            <div class="prod-info">
+              <span class="prod-brand">JBL</span>
+              <h3 class="prod-name">JBL Charge 6</h3>
+              <div class="prod-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">(4.3k)</span>
+              </div>
+              <div class="prod-footer">
+                <div class="prod-price">
+                  <span class="price-current">$179</span>
+                  <span class="price-old">$219</span>
+                </div>
+                <button class="btn-add-cart">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="swiper-slide">
+          <div class="prod-card" data-cat="laptops">
+            <div class="prod-badge badge-sale">-15%</div>
+            <button class="prod-wishlist" aria-label="Add to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <div class="prod-image-wrap">
+                <img src="images/products/dell-xps15.jpg" alt="Dell XPS 15 OLED 2025" class="prod-img" />
+            </div>
+            <div class="prod-info">
+              <span class="prod-brand">Dell</span>
+              <h3 class="prod-name">XPS 15 OLED 2025</h3>
+              <div class="prod-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">(2.7k)</span>
+              </div>
+              <div class="prod-footer">
+                <div class="prod-price">
+                  <span class="price-current">$1,549</span>
+                  <span class="price-old">$1,799</span>
+                </div>
+                <button class="btn-add-cart">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Swiper navigation arrows -->
+      <div class="swiper-button-prev prod-prev"></div>
+      <div class="swiper-button-next prod-next"></div>
+
+      <!-- Swiper pagination -->
+      <div class="swiper-pagination prod-pagination"></div>
+    </div>
+
+    <!-- View All button -->
+    <div class="products-view-all">
+      <a href="#" class="btn-view-all">
+        View All Products
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+  </section>
+  <!-- END FEATURED PRODUCTS -->
+
+  <!-- ============================================================
+       SECTION 06 — DEAL OF THE DAY
+  ============================================================ -->
+  <section class="deal-section" id="deal">
+
+    <!-- Background decorative elements -->
+    <div class="deal-bg-grid" aria-hidden="true"></div>
+    <div class="deal-bg-glow deal-glow-left"  aria-hidden="true"></div>
+    <div class="deal-bg-glow deal-glow-right" aria-hidden="true"></div>
+
+    <!-- Top label strip -->
+    <div class="deal-top-strip">
+      <span class="deal-strip-text">⚡ Limited Time Offer &nbsp;·&nbsp; While Stocks Last &nbsp;·&nbsp; ⚡ Limited Time Offer &nbsp;·&nbsp; While Stocks Last &nbsp;·&nbsp; ⚡ Limited Time Offer &nbsp;·&nbsp; While Stocks Last &nbsp;·&nbsp; ⚡ Limited Time Offer &nbsp;·&nbsp; While Stocks Last &nbsp;·&nbsp;</span>
+    </div>
+
+    <div class="deal-container">
+
+      <!-- LEFT — Product Showcase -->
+      <div class="deal-product reveal-left">
+
+        <div class="deal-product-badge">
+          <span class="deal-fire">🔥</span>
+          Deal of the Day
+        </div>
+
+        <!-- Product image area -->
+        <div class="deal-image-wrap">
+          <div class="deal-image-ring ring-1" aria-hidden="true"></div>
+          <div class="deal-image-ring ring-2" aria-hidden="true"></div>
+          <div class="deal-image-ring ring-3" aria-hidden="true"></div>
+          <div class="deal-image-inner">
+            <img src="images/products/thinkpad-x1.png" 
+                alt="ThinkPad X1 Carbon Gen 13" 
+                class="deal-product-img" />
+          </div>
+          <!-- Discount badge on image -->
+          <div class="deal-discount-badge">
+            <span class="discount-num">40</span>
+            <span class="discount-sym">%<br/>OFF</span>
+          </div>
+        </div>
+
+        <!-- Brand + product name -->
+        <div class="deal-product-info">
+          <span class="deal-brand">Lenovo</span>
+          <h2 class="deal-product-name">ThinkPad X1 Carbon Gen 13</h2>
+          <p class="deal-product-desc">
+            Intel Core Ultra 7 · 32GB RAM · 1TB SSD · 14" OLED Display · AI-Powered Performance
+          </p>
+          <!-- Star rating -->
+          <div class="deal-rating">
+            <span class="deal-stars">★★★★★</span>
+            <span class="deal-rating-count">4.9 &nbsp;·&nbsp; 3,241 reviews</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT — Timer + Purchase -->
+      <div class="deal-purchase reveal-right">
+
+        <!-- Section tag -->
+        <div class="section-tag" style="margin-bottom:1.4rem;">
+          <span class="tag-dot"></span>
+          Ends Soon
+        </div>
+
+        <h3 class="deal-headline">
+          Don't Miss This<br/>
+          <span class="text-accent">Exclusive Deal</span>
+        </h3>
+
+        <!-- Countdown Timer -->
+        <div class="deal-timer" id="dealTimer">
+          <div class="timer-block">
+            <span class="timer-num" id="timerHours">00</span>
+            <span class="timer-label">Hours</span>
+          </div>
+          <span class="timer-colon">:</span>
+          <div class="timer-block">
+            <span class="timer-num" id="timerMins">00</span>
+            <span class="timer-label">Mins</span>
+          </div>
+          <span class="timer-colon">:</span>
+          <div class="timer-block">
+            <span class="timer-num" id="timerSecs">00</span>
+            <span class="timer-label">Secs</span>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="deal-price-wrap">
+          <span class="deal-price-current">$899</span>
+          <div class="deal-price-meta">
+            <span class="deal-price-old">$1,499</span>
+            <span class="deal-saving">You save $600</span>
+          </div>
+        </div>
+
+        <!-- Stock progress bar -->
+        <div class="deal-stock">
+          <div class="deal-stock-header">
+            <span class="stock-label">Stock Available</span>
+            <span class="stock-count" id="stockCount">23 left</span>
+          </div>
+          <div class="deal-stock-bar">
+            <div class="deal-stock-fill" id="stockFill" style="width: 23%;"></div>
+          </div>
+          <span class="stock-hurry">🔴 Hurry! Almost sold out</span>
+        </div>
+
+        <!-- CTA buttons -->
+        <div class="deal-cta">
+          <a href="#" class="btn-deal-primary" id="dealAddToCart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Add to Cart
+          </a>
+          <a href="#" class="btn-deal-secondary">
+            Quick View
+          </a>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="deal-trust">
+          <div class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            Free Shipping
+          </div>
+          <div class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            2 Year Warranty
+          </div>
+          <div class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
+            Easy Returns
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+  <!-- END DEAL OF THE DAY -->
+
+    <!-- ============================================================
+        SECTION 07 — ALL PRODUCTS GRID
+    ============================================================ -->
+    <section class="allproducts-section" id="all-products">
+
+    <div class="section-header">
+        <div class="section-tag">
+        <span class="tag-dot"></span>
+        Our Collection
+        </div>
+        <h2 class="section-title">All <span class="text-accent">Products</span></h2>
+        <p class="section-subtitle">Browse our full catalog — filter, sort and find exactly what you need.</p>
+    </div>
+
+    <div class="allprod-wrapper">
+
+        <!-- Sidebar Filter -->
+        <aside class="allprod-sidebar" id="filterSidebar">
+
+        <div class="sidebar-header">
+            <span class="sidebar-title">Filters</span>
+            <button class="sidebar-clear" id="clearFilters">Clear All</button>
+        </div>
+
+        <!-- Category filter -->
+        <div class="filter-group">
+            <h4 class="filter-group-title">Category</h4>
+            <label class="filter-check"><input type="checkbox" value="smartphones" checked /> Smartphones <span class="filter-count">240</span></label>
+            <label class="filter-check"><input type="checkbox" value="laptops"     checked /> Laptops     <span class="filter-count">185</span></label>
+            <label class="filter-check"><input type="checkbox" value="audio"       checked /> Audio       <span class="filter-count">310</span></label>
+            <label class="filter-check"><input type="checkbox" value="cameras"     checked /> Cameras     <span class="filter-count">120</span></label>
+            <label class="filter-check"><input type="checkbox" value="wearables"   checked /> Wearables   <span class="filter-count">95</span></label>
+            <label class="filter-check"><input type="checkbox" value="gaming"      checked /> Gaming      <span class="filter-count">275</span></label>
+        </div>
+
+        <!-- Brand filter -->
+        <div class="filter-group">
+            <h4 class="filter-group-title">Brand</h4>
+            <label class="filter-check"><input type="checkbox" value="apple"   checked /> Apple</label>
+            <label class="filter-check"><input type="checkbox" value="samsung" checked /> Samsung</label>
+            <label class="filter-check"><input type="checkbox" value="sony"    checked /> Sony</label>
+            <label class="filter-check"><input type="checkbox" value="dell"    checked /> Dell</label>
+            <label class="filter-check"><input type="checkbox" value="lenovo"  checked /> Lenovo</label>
+            <label class="filter-check"><input type="checkbox" value="asus"    checked /> Asus</label>
+            <label class="filter-check"><input type="checkbox" value="jbl"     checked /> JBL</label>
+            <label class="filter-check"><input type="checkbox" value="oneplus" checked /> OnePlus</label>
+        </div>
+
+        <!-- Price range -->
+        <div class="filter-group">
+            <h4 class="filter-group-title">Price Range</h4>
+            <div class="price-range-labels">
+            <span id="priceMin">$0</span>
+            <span id="priceMax">$2000</span>
+            </div>
+            <input type="range" class="price-slider" id="priceSlider" min="0" max="2000" value="2000" step="50" />
+        </div>
+
+        <!-- Rating filter -->
+        <div class="filter-group">
+            <h4 class="filter-group-title">Min Rating</h4>
+            <div class="rating-filter-stars" id="ratingFilter">
+            <button class="rating-star-btn active" data-rating="0">All</button>
+            <button class="rating-star-btn" data-rating="3">3★+</button>
+            <button class="rating-star-btn" data-rating="4">4★+</button>
+            <button class="rating-star-btn" data-rating="5">5★</button>
+            </div>
+        </div>
+
+        </aside>
+
+        <!-- Main content -->
+        <div class="allprod-main">
+
+        <!-- Toolbar: results count + sort + view toggle -->
+        <div class="allprod-toolbar">
+            <span class="results-count" id="resultsCount">Showing 12 products</span>
+            <div class="toolbar-right">
+            <select class="sort-select" id="sortSelect">
+                <option value="default">Sort: Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+                <option value="newest">Newest</option>
+            </select>
+            <div class="view-toggle">
+                <button class="view-btn active" id="gridView" aria-label="Grid view">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </button>
+                <button class="view-btn" id="listView" aria-label="List view">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="3" rx="1"/><rect x="3" y="10" width="18" height="3" rx="1"/><rect x="3" y="16" width="18" height="3" rx="1"/></svg>
+                </button>
+            </div>
+            <!-- Mobile filter toggle -->
+            <button class="mobile-filter-btn" id="mobileFilterBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+                Filters
+            </button>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="allprod-grid" id="allProdGrid">
+
+            <!-- Product cards — data-cat, data-brand, data-price, data-rating -->
+
+            <div class="prod-card ap-card" data-cat="smartphones" data-brand="samsung" data-price="1199" data-rating="5">
+            <div class="prod-badge badge-hot">Hot</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/galaxi-s25.jpg" 
+                    alt="Samsung Galaxy S25 Ultra" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">Samsung</span>
+                <h3 class="prod-name">Galaxy S25 Ultra</h3>
+                <div class="prod-rating"><span class="stars">★★★★★</span><span class="rating-count">(2.4k)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$1,199</span><span class="price-old">$1,399</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+            <div class="prod-card ap-card" data-cat="laptops" data-brand="apple" data-price="1999" data-rating="5">
+            <div class="prod-badge badge-new">New</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/macbooki-pro-m4.jpg" 
+                    alt="Apple MacBook Pro M4" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">Apple</span>
+                <h3 class="prod-name">MacBook Pro M4</h3>
+                <div class="prod-rating"><span class="stars">★★★★★</span><span class="rating-count">(3.1k)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$1,999</span><span class="price-old">$2,199</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+            <div class="prod-card ap-card" data-cat="audio" data-brand="sony" data-price="279" data-rating="5">
+            <div class="prod-badge badge-sale">-30%</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/sony-wh1000xm6i.jpg" 
+                    alt="Sony WH-1000XM6" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">Sony</span>
+                <h3 class="prod-name">WH-1000XM6</h3>
+                <div class="prod-rating"><span class="stars">★★★★★</span><span class="rating-count">(5.8k)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$279</span><span class="price-old">$399</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+            <div class="prod-card ap-card" data-cat="wearables" data-brand="apple" data-price="799" data-rating="4">
+            <div class="prod-badge badge-hot">Hot</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/apple-watch-ultra3i.jpg" 
+                    alt="Apple watch ultra3" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">Apple</span>
+                <h3 class="prod-name">Apple Watch Ultra 3</h3>
+                <div class="prod-rating"><span class="stars">★★★★☆</span><span class="rating-count">(1.9k)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$799</span><span class="price-old">$899</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+            <div class="prod-card ap-card" data-cat="gaming" data-brand="asus" data-price="699" data-rating="5">
+            <div class="prod-badge badge-new">New</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/rog-ally-xi.jpg" 
+                    alt="Rog Ally X" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">Asus</span>
+                <h3 class="prod-name">ROG Ally X 2025</h3>
+                <div class="prod-rating"><span class="stars">★★★★★</span><span class="rating-count">(987)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$699</span><span class="price-old">$799</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+            <div class="prod-card ap-card" data-cat="smartphones" data-brand="oneplus" data-price="799" data-rating="4">
+            <div class="prod-badge badge-sale">-20%</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/oneplus-13-proi.jpg" 
+                    alt="Oneplus 13 Pro" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">OnePlus</span>
+                <h3 class="prod-name">OnePlus 13 Pro</h3>
+                <div class="prod-rating"><span class="stars">★★★★☆</span><span class="rating-count">(1.2k)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$799</span><span class="price-old">$999</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+            <div class="prod-card ap-card" data-cat="audio" data-brand="jbl" data-price="179" data-rating="5">
+            <div class="prod-badge badge-hot">Hot</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/jbl-charge6i.jpeg" 
+                    alt="Jbl Charge6" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">JBL</span>
+                <h3 class="prod-name">JBL Charge 6</h3>
+                <div class="prod-rating"><span class="stars">★★★★★</span><span class="rating-count">(4.3k)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$179</span><span class="price-old">$219</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+            <div class="prod-card ap-card" data-cat="laptops" data-brand="dell" data-price="1549" data-rating="5">
+            <div class="prod-badge badge-sale">-15%</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/dell-xps15i.jpg" 
+                    alt="Dell Xps15" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">Dell</span>
+                <h3 class="prod-name">XPS 15 OLED 2025</h3>
+                <div class="prod-rating"><span class="stars">★★★★★</span><span class="rating-count">(2.7k)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$1,549</span><span class="price-old">$1,799</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+            <div class="prod-card ap-card" data-cat="cameras" data-brand="sony" data-price="1299" data-rating="5">
+            <div class="prod-badge badge-new">New</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/sony-alpha-a7v.jpg" 
+                    alt="Sony Alpha A7V" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">Sony</span>
+                <h3 class="prod-name">Alpha A7 V</h3>
+                <div class="prod-rating"><span class="stars">★★★★★</span><span class="rating-count">(890)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$1,299</span><span class="price-old">$1,499</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+            <div class="prod-card ap-card" data-cat="laptops" data-brand="lenovo" data-price="899" data-rating="4">
+            <div class="prod-badge badge-sale">-40%</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/thinkpad-x1i.jpg" 
+                    alt="ThinkPad X1" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">Lenovo</span>
+                <h3 class="prod-name">ThinkPad X1 Carbon</h3>
+                <div class="prod-rating"><span class="stars">★★★★☆</span><span class="rating-count">(3.2k)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$899</span><span class="price-old">$1,499</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+            <div class="prod-card ap-card" data-cat="gaming" data-brand="asus" data-price="249" data-rating="4">
+            <div class="prod-badge badge-hot">Hot</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/rog-gladius-mouse.jpg" 
+                    alt="Rog Gladius Mouse" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">Asus</span>
+                <h3 class="prod-name">ROG Gladius IV Mouse</h3>
+                <div class="prod-rating"><span class="stars">★★★★☆</span><span class="rating-count">(1.5k)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$249</span><span class="price-old">$299</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+            <div class="prod-card ap-card" data-cat="smartphones" data-brand="samsung" data-price="649" data-rating="4">
+            <div class="prod-badge badge-new">New</div>
+            <button class="prod-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prod-image-wrap">
+                <img src="images/products/galaxy-a55.jpg" 
+                    alt="Galaxy A55" 
+                    class="prod-img" />
+            </div>
+            <div class="prod-info">
+                <span class="prod-brand">Samsung</span>
+                <h3 class="prod-name">Galaxy A55 5G</h3>
+                <div class="prod-rating"><span class="stars">★★★★☆</span><span class="rating-count">(2.1k)</span></div>
+                <div class="prod-footer"><div class="prod-price"><span class="price-current">$649</span><span class="price-old">$799</span></div><button class="btn-add-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button></div>
+            </div>
+            </div>
+
+        </div>
+
+        <!-- No results message -->
+        <div class="no-results" id="noResults" style="display:none;">
+            <span class="no-results-icon">🔍</span>
+            <p>No products match your filters.</p>
+            <button class="sidebar-clear" onclick="document.getElementById('clearFilters').click()">Reset Filters</button>
+        </div>
+
+        <!-- Pagination -->
+        <div class="allprod-pagination" id="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span class="page-dots">...</span>
+            <button class="page-btn">12</button>
+            <button class="page-btn page-next">
+            Next
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        </div>
+    </div>
+
+    </section>
+    <!-- END ALL PRODUCTS -->
+
+    <!-- ============================================================
+        SECTION 08 — WHY CHOOSE US
+    ============================================================ -->
+    <section class="whychoose-section" id="why-us">
+
+    <!-- Background -->
+    <div class="wc-bg-grid" aria-hidden="true"></div>
+
+    <!-- Stats row -->
+    <div class="wc-stats-row">
+        <div class="wc-stat wc-stat-reveal">
+        <span class="wc-stat-num" data-target="50000">0</span>
+        <span class="wc-stat-suffix">+</span>
+        <span class="wc-stat-label">Happy Customers</span>
+        </div>
+        <div class="wc-stat-line" aria-hidden="true"></div>
+        <div class="wc-stat wc-stat-reveal">
+        <span class="wc-stat-num" data-target="2000">0</span>
+        <span class="wc-stat-suffix">+</span>
+        <span class="wc-stat-label">Products Listed</span>
+        </div>
+        <div class="wc-stat-line" aria-hidden="true"></div>
+        <div class="wc-stat wc-stat-reveal">
+        <span class="wc-stat-num" data-target="120">0</span>
+        <span class="wc-stat-suffix">+</span>
+        <span class="wc-stat-label">Global Brands</span>
+        </div>
+        <div class="wc-stat-line" aria-hidden="true"></div>
+        <div class="wc-stat wc-stat-reveal">
+        <span class="wc-stat-num" data-target="99">0</span>
+        <span class="wc-stat-suffix">%</span>
+        <span class="wc-stat-label">Satisfaction Rate</span>
+        </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="wc-divider" aria-hidden="true"></div>
+
+    <!-- Section header -->
+    <div class="section-header">
+        <div class="section-tag">
+        <span class="tag-dot"></span>
+        Our Promise
+        </div>
+        <h2 class="section-title">Why Choose <span class="text-accent">TechNova</span></h2>
+        <p class="section-subtitle">We don't just sell gadgets — we deliver an experience backed by trust, speed, and genuine care.</p>
+    </div>
+
+    <!-- Feature cards grid -->
+    <div class="wc-grid">
+
+        <!-- Card 1 — Free Shipping -->
+        <div class="wc-card wc-reveal">
+        <div class="wc-card-top">
+            <div class="wc-icon-wrap" style="--wc-color:#00e5ff;">
+            <svg class="wc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            </div>
+            <div class="wc-card-num">01</div>
+        </div>
+        <h3 class="wc-card-title">Free Shipping</h3>
+        <p class="wc-card-desc">Free delivery on all orders above $50. Express shipping available nationwide within 24 hours.</p>
+        <div class="wc-card-tag" style="--wc-color:#00e5ff;">On orders $50+</div>
+        <div class="wc-card-bar" style="--wc-color:#00e5ff;"><div class="wc-bar-fill"></div></div>
+        </div>
+
+        <!-- Card 2 — Warranty -->
+        <div class="wc-card wc-reveal">
+        <div class="wc-card-top">
+            <div class="wc-icon-wrap" style="--wc-color:#a855f7;">
+            <svg class="wc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            </div>
+            <div class="wc-card-num">02</div>
+        </div>
+        <h3 class="wc-card-title">2-Year Warranty</h3>
+        <p class="wc-card-desc">Every product covered by our official 2-year warranty. No questions asked — full replacement or refund.</p>
+        <div class="wc-card-tag" style="--wc-color:#a855f7;">Full coverage</div>
+        <div class="wc-card-bar" style="--wc-color:#a855f7;"><div class="wc-bar-fill"></div></div>
+        </div>
+
+        <!-- Card 3 — 24/7 Support -->
+        <div class="wc-card wc-reveal">
+        <div class="wc-card-top">
+            <div class="wc-icon-wrap" style="--wc-color:#ff3c6e;">
+            <svg class="wc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            </div>
+            <div class="wc-card-num">03</div>
+        </div>
+        <h3 class="wc-card-title">24/7 Support</h3>
+        <p class="wc-card-desc">Our tech experts are available around the clock via live chat, email, and phone. Always here when you need us.</p>
+        <div class="wc-card-tag" style="--wc-color:#ff3c6e;">Always online</div>
+        <div class="wc-card-bar" style="--wc-color:#ff3c6e;"><div class="wc-bar-fill"></div></div>
+        </div>
+
+        <!-- Card 4 — Easy Returns -->
+        <div class="wc-card wc-reveal">
+        <div class="wc-card-top">
+            <div class="wc-icon-wrap" style="--wc-color:#22c55e;">
+            <svg class="wc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
+            </svg>
+            </div>
+            <div class="wc-card-num">04</div>
+        </div>
+        <h3 class="wc-card-title">Easy Returns</h3>
+        <p class="wc-card-desc">Not happy? Return any product within 30 days hassle-free. Full refund processed in under 48 hours.</p>
+        <div class="wc-card-tag" style="--wc-color:#22c55e;">30-day returns</div>
+        <div class="wc-card-bar" style="--wc-color:#22c55e;"><div class="wc-bar-fill"></div></div>
+        </div>
+
+        <!-- Card 5 — Secure Payment -->
+        <div class="wc-card wc-reveal">
+        <div class="wc-card-top">
+            <div class="wc-icon-wrap" style="--wc-color:#f59e0b;">
+            <svg class="wc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            </div>
+            <div class="wc-card-num">05</div>
+        </div>
+        <h3 class="wc-card-title">Secure Payment</h3>
+        <p class="wc-card-desc">256-bit SSL encryption on every transaction. We accept Stripe, PayPal, and all major credit cards safely.</p>
+        <div class="wc-card-tag" style="--wc-color:#f59e0b;">SSL encrypted</div>
+        <div class="wc-card-bar" style="--wc-color:#f59e0b;"><div class="wc-bar-fill"></div></div>
+        </div>
+
+        <!-- Card 6 — Genuine Products -->
+        <div class="wc-card wc-reveal">
+        <div class="wc-card-top">
+            <div class="wc-icon-wrap" style="--wc-color:#f97316;">
+            <svg class="wc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            </div>
+            <div class="wc-card-num">06</div>
+        </div>
+        <h3 class="wc-card-title">100% Genuine</h3>
+        <p class="wc-card-desc">Every item is sourced directly from official brand distributors. Authenticity certificates included with every purchase.</p>
+        <div class="wc-card-tag" style="--wc-color:#f97316;">Brand certified</div>
+        <div class="wc-card-bar" style="--wc-color:#f97316;"><div class="wc-bar-fill"></div></div>
+        </div>
+
+    </div>
+
+    </section>
+    <!-- END WHY CHOOSE US -->
+
+    <!-- ============================================================
+        SECTION 09 — TESTIMONIALS
+    ============================================================ -->
+    <section class="testimonials-section" id="testimonials">
+
+    <!-- Background glow -->
+    <div class="testi-glow-left"  aria-hidden="true"></div>
+    <div class="testi-glow-right" aria-hidden="true"></div>
+
+    <div class="section-header">
+        <div class="section-tag">
+        <span class="tag-dot"></span>
+        Customer Reviews
+        </div>
+        <h2 class="section-title">What Our <span class="text-accent">Customers</span> Say</h2>
+        <p class="section-subtitle">Over 50,000 happy customers trust TechNova for their tech needs.</p>
+    </div>
+
+    <!-- Overall rating bar -->
+    <div class="testi-overall">
+        <div class="testi-overall-score">
+        <span class="overall-num">4.9</span>
+        <div class="overall-right">
+            <span class="overall-stars">★★★★★</span>
+            <span class="overall-label">Overall Rating</span>
+            <span class="overall-count">Based on 12,400+ reviews</span>
+        </div>
+        </div>
+        <div class="testi-rating-bars">
+        <div class="rating-bar-row"><span>5★</span><div class="rbar"><div class="rbar-fill" style="width:78%;--rbar-color:#22c55e;"></div></div><span>78%</span></div>
+        <div class="rating-bar-row"><span>4★</span><div class="rbar"><div class="rbar-fill" style="width:14%;--rbar-color:#a855f7;"></div></div><span>14%</span></div>
+        <div class="rating-bar-row"><span>3★</span><div class="rbar"><div class="rbar-fill" style="width:5%; --rbar-color:#f59e0b;"></div></div><span>5%</span></div>
+        <div class="rating-bar-row"><span>2★</span><div class="rbar"><div class="rbar-fill" style="width:2%; --rbar-color:#ff3c6e;"></div></div><span>2%</span></div>
+        <div class="rating-bar-row"><span>1★</span><div class="rbar"><div class="rbar-fill" style="width:1%; --rbar-color:#ff3c6e;"></div></div><span>1%</span></div>
+        </div>
+    </div>
+
+    <!-- Swiper testimonials -->
+    <div class="swiper testi-swiper">
+        <div class="swiper-wrapper">
+
+        <!-- Review 1 -->
+        <div class="swiper-slide">
+            <div class="testi-card">
+            <div class="testi-quote" aria-hidden="true">"</div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">Ordered a MacBook Pro M4 and it arrived next day, perfectly packaged. The customer support team helped me pick the right spec for my design work. Absolutely love TechNova!</p>
+            <div class="testi-author">
+                <div class="testi-avatar" style="--av-color:#00e5ff;">A</div>
+                <div class="testi-author-info">
+                <span class="testi-name">Ahmed Raza</span>
+                <span class="testi-role">Graphic Designer · Lahore</span>
+                </div>
+                <div class="testi-verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified
+                </div>
+            </div>
+            <div class="testi-product">
+                <span class="testi-product-label">Purchased:</span>
+                <span class="testi-product-name">MacBook Pro M4</span>
+            </div>
+            </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="swiper-slide">
+            <div class="testi-card">
+            <div class="testi-quote" aria-hidden="true">"</div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">Got the Sony WH-1000XM6 at a 30% discount during their sale. Sound quality is unreal. Shipping was super fast and the packaging was premium. 10/10 would recommend.</p>
+            <div class="testi-author">
+                <div class="testi-avatar" style="--av-color:#a855f7;">S</div>
+                <div class="testi-author-info">
+                <span class="testi-name">Sara Malik</span>
+                <span class="testi-role">Software Engineer · Karachi</span>
+                </div>
+                <div class="testi-verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified
+                </div>
+            </div>
+            <div class="testi-product">
+                <span class="testi-product-label">Purchased:</span>
+                <span class="testi-product-name">Sony WH-1000XM6</span>
+            </div>
+            </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="swiper-slide">
+            <div class="testi-card">
+            <div class="testi-quote" aria-hidden="true">"</div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">The ROG Ally X is a beast! TechNova had the best price I found anywhere. Return policy is genuine — I tested it. Their live chat support replied within 2 minutes. Brilliant store!</p>
+            <div class="testi-author">
+                <div class="testi-avatar" style="--av-color:#f97316;">U</div>
+                <div class="testi-author-info">
+                <span class="testi-name">Usman Tariq</span>
+                <span class="testi-role">Gaming Content Creator · Islamabad</span>
+                </div>
+                <div class="testi-verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified
+                </div>
+            </div>
+            <div class="testi-product">
+                <span class="testi-product-label">Purchased:</span>
+                <span class="testi-product-name">Asus ROG Ally X</span>
+            </div>
+            </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="swiper-slide">
+            <div class="testi-card">
+            <div class="testi-quote" aria-hidden="true">"</div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">Bought the Samsung Galaxy S25 Ultra as a gift for my brother. Website was super smooth to use, checkout was easy, and the gift wrapping option was a lovely touch. Will shop again!</p>
+            <div class="testi-author">
+                <div class="testi-avatar" style="--av-color:#22c55e;">F</div>
+                <div class="testi-author-info">
+                <span class="testi-name">Fatima Noor</span>
+                <span class="testi-role">University Student · Lahore</span>
+                </div>
+                <div class="testi-verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified
+                </div>
+            </div>
+            <div class="testi-product">
+                <span class="testi-product-label">Purchased:</span>
+                <span class="testi-product-name">Samsung Galaxy S25 Ultra</span>
+            </div>
+            </div>
+        </div>
+
+        <!-- Review 5 -->
+        <div class="swiper-slide">
+            <div class="testi-card">
+            <div class="testi-quote" aria-hidden="true">"</div>
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">Grabbed the Dell XPS 15 OLED during the Deal of the Day — saved $250! Laptop is stunning and TechNova's 2-year warranty gives me total peace of mind. Highly recommended.</p>
+            <div class="testi-author">
+                <div class="testi-avatar" style="--av-color:#ff3c6e;">Z</div>
+                <div class="testi-author-info">
+                <span class="testi-name">Zain Ahmed</span>
+                <span class="testi-role">Freelance Developer · Rawalpindi</span>
+                </div>
+                <div class="testi-verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified
+                </div>
+            </div>
+            <div class="testi-product">
+                <span class="testi-product-label">Purchased:</span>
+                <span class="testi-product-name">Dell XPS 15 OLED</span>
+            </div>
+            </div>
+        </div>
+
+        <!-- Review 6 -->
+        <div class="swiper-slide">
+            <div class="testi-card">
+            <div class="testi-quote" aria-hidden="true">"</div>
+            <div class="testi-stars">★★★★☆</div>
+            <p class="testi-text">Apple Watch Ultra 3 delivered in 18 hours — I was shocked. Product is 100% genuine with the official box and accessories. Only wish the website had more filter options but overall amazing!</p>
+            <div class="testi-author">
+                <div class="testi-avatar" style="--av-color:#f59e0b;">M</div>
+                <div class="testi-author-info">
+                <span class="testi-name">Maria Khan</span>
+                <span class="testi-role">Fitness Coach · Lahore</span>
+                </div>
+                <div class="testi-verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified
+                </div>
+            </div>
+            <div class="testi-product">
+                <span class="testi-product-label">Purchased:</span>
+                <span class="testi-product-name">Apple Watch Ultra 3</span>
+            </div>
+            </div>
+        </div>
+
+        </div>
+
+        <!-- Navigation -->
+        <div class="swiper-button-prev testi-prev"></div>
+        <div class="swiper-button-next testi-next"></div>
+
+        <!-- Pagination -->
+        <div class="swiper-pagination testi-pagination"></div>
+    </div>
+
+    </section>
+    <!-- END TESTIMONIALS -->
+
+    <!-- ============================================================
+        SECTION 10 — NEWSLETTER / PROMO SIGNUP
+    ============================================================ -->
+    <section class="newsletter-section" id="newsletter">
+
+    <!-- Background elements -->
+    <div class="nl-bg-grid" aria-hidden="true"></div>
+    <div class="nl-glow-left"  aria-hidden="true"></div>
+    <div class="nl-glow-right" aria-hidden="true"></div>
+
+    <!-- Floating decorative rings -->
+    <div class="nl-ring nl-ring-1" aria-hidden="true"></div>
+    <div class="nl-ring nl-ring-2" aria-hidden="true"></div>
+    <div class="nl-ring nl-ring-3" aria-hidden="true"></div>
+
+    <div class="nl-container">
+
+        <!-- Left — content -->
+        <div class="nl-content nl-reveal-left">
+
+        <div class="nl-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+            </svg>
+        </div>
+
+        <div class="section-tag" style="margin-bottom:1.2rem;">
+            <span class="tag-dot"></span>
+            Exclusive Members Only
+        </div>
+
+        <h2 class="nl-title">
+            Get <span class="text-accent">15% Off</span><br/>
+            Your First Order
+        </h2>
+
+        <p class="nl-subtitle">
+            Join 50,000+ tech lovers. Be the first to hear about flash sales, new arrivals, and exclusive member-only deals — straight to your inbox.
+        </p>
+
+        <!-- Perks list -->
+        <ul class="nl-perks">
+            <li class="nl-perk">
+            <span class="nl-perk-dot" style="--pk-color:#00e5ff;"></span>
+            15% discount code sent instantly
+            </li>
+            <li class="nl-perk">
+            <span class="nl-perk-dot" style="--pk-color:#a855f7;"></span>
+            Early access to Deal of the Day
+            </li>
+            <li class="nl-perk">
+            <span class="nl-perk-dot" style="--pk-color:#ff3c6e;"></span>
+            Flash sale alerts before anyone else
+            </li>
+            <li class="nl-perk">
+            <span class="nl-perk-dot" style="--pk-color:#22c55e;"></span>
+            No spam — unsubscribe anytime
+            </li>
+        </ul>
+
+        </div>
+
+        <!-- Right — form -->
+        <div class="nl-form-wrap nl-reveal-right">
+
+        <!-- Card -->
+        <div class="nl-card" id="nlCard">
+
+            <!-- Default state -->
+            <div class="nl-form-inner" id="nlFormInner">
+
+            <h3 class="nl-card-title">Subscribe & Save</h3>
+            <p class="nl-card-subtitle">Enter your email to claim your 15% welcome discount.</p>
+
+            <!-- Name input -->
+            <div class="nl-input-group">
+                <label class="nl-label" for="nlName">Your Name</label>
+                <div class="nl-input-wrap">
+                <svg class="nl-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="nlName" class="nl-input" placeholder="Muhammad Faraz" autocomplete="name" />
+                </div>
+            </div>
+
+            <!-- Email input -->
+            <div class="nl-input-group">
+                <label class="nl-label" for="nlEmail">Email Address</label>
+                <div class="nl-input-wrap">
+                <svg class="nl-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <input type="email" id="nlEmail" class="nl-input" placeholder="you@email.com" autocomplete="email" />
+                </div>
+                <span class="nl-error" id="nlError"></span>
+            </div>
+
+            <!-- Submit button -->
+            <button class="nl-submit-btn" id="nlSubmit" type="button">
+                <span class="nl-btn-text">Claim My 15% Discount</span>
+                <span class="nl-btn-loader" id="nlLoader" style="display:none;">
+                <svg class="nl-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-opacity="0.2"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+                </span>
+                <svg class="nl-btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <p class="nl-disclaimer">
+                🔒 No spam ever. We respect your privacy. Unsubscribe anytime.
+            </p>
+
+            </div>
+
+            <!-- Success state (hidden by default) -->
+            <div class="nl-success" id="nlSuccess" style="display:none;">
+            <div class="nl-success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3 class="nl-success-title">You're In! 🎉</h3>
+            <p class="nl-success-text">Your 15% discount code has been sent to your inbox. Check your email and start shopping!</p>
+            <div class="nl-coupon">
+                <span class="nl-coupon-label">Your discount code:</span>
+                <div class="nl-coupon-code" id="nlCouponCode">NOVA15</div>
+                <button class="nl-copy-btn" id="nlCopyBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+                </button>
+            </div>
+            </div>
+
+        </div>
+
+        <!-- Subscriber count social proof -->
+        <div class="nl-social-proof">
+            <div class="nl-avatars" aria-hidden="true">
+            <div class="nl-av" style="--av-c:#00e5ff;">A</div>
+            <div class="nl-av" style="--av-c:#a855f7;">S</div>
+            <div class="nl-av" style="--av-c:#ff3c6e;">U</div>
+            <div class="nl-av" style="--av-c:#22c55e;">F</div>
+            <div class="nl-av" style="--av-c:#f59e0b;">Z</div>
+            </div>
+            <p class="nl-proof-text">
+            <strong>50,000+</strong> subscribers already saving with TechNova
+            </p>
+        </div>
+
+        </div>
+
+    </div>
+
+    </section>
+    <!-- END NEWSLETTER -->
+
+    <!-- ============================================================
+        SECTION 11 — FOOTER
+    ============================================================ -->
+    <footer class="footer" id="footer">
+
+    <!-- Top accent line -->
+    <div class="footer-top-line" aria-hidden="true"></div>
+
+    <!-- Main footer grid -->
+    <div class="footer-main">
+
+        <!-- Col 1 — Brand -->
+        <div class="footer-col footer-brand-col">
+        <a href="#" class="footer-logo">
+            <span class="logo-icon">⬡</span>
+            Tech<span class="logo-accent">Nova</span>
+        </a>
+        <p class="footer-tagline">
+            Next-generation gadgets for next-generation people. Premium tech, unbeatable prices, delivered fast.
+        </p>
+        <!-- Social icons -->
+        <div class="footer-socials">
+            <!-- Instagram -->
+            <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            </a>
+            <!-- Twitter / X -->
+            <a href="#" class="social-btn" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="social-btn" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+        </div>
+        </div>
+
+        <!-- Col 2 — Quick Links -->
+        <div class="footer-col">
+        <h4 class="footer-col-title">Quick Links</h4>
+        <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#deal">Deals</a></li>
+            <li><a href="#all-products">All Products</a></li>
+            <li><a href="#newsletter">Subscribe</a></li>
+        </ul>
+        </div>
+
+        <!-- Col 3 — Categories -->
+        <div class="footer-col">
+        <h4 class="footer-col-title">Categories</h4>
+        <ul class="footer-links">
+            <li><a href="#">Smartphones</a></li>
+            <li><a href="#">Laptops</a></li>
+            <li><a href="#">Audio</a></li>
+            <li><a href="#">Cameras</a></li>
+            <li><a href="#">Wearables</a></li>
+            <li><a href="#">Gaming</a></li>
+        </ul>
+        </div>
+
+        <!-- Col 4 — Support -->
+        <div class="footer-col">
+        <h4 class="footer-col-title">Support</h4>
+        <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Track My Order</a></li>
+            <li><a href="#">Return Policy</a></li>
+            <li><a href="#">Warranty Info</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+        </ul>
+        </div>
+
+        <!-- Col 5 — Contact -->
+        <div class="footer-col">
+        <h4 class="footer-col-title">Contact Us</h4>
+        <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Vehari, Punjab, Pakistan</span>
+            </li>
+            <li class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>support@technova.pk</span>
+            </li>
+            <li class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+92 300 1234567</span>
+            </li>
+            <li class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Mon–Sat: 9am – 9pm PKT</span>
+            </li>
+        </ul>
+        </div>
+
+    </div>
+
+    <!-- Payment methods -->
+    <div class="footer-payments">
+        <span class="footer-payments-label">Secure Payments:</span>
+        <div class="payment-badges">
+        <span class="pay-badge">VISA</span>
+        <span class="pay-badge">Mastercard</span>
+        <span class="pay-badge">PayPal</span>
+        <span class="pay-badge">Stripe</span>
+        <span class="pay-badge">JazzCash</span>
+        <span class="pay-badge">EasyPaisa</span>
+        </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+        <p class="footer-copyright">
+        © 2025 <span class="text-accent">TechNova</span>. All rights reserved. Built with ❤️ by M. Faraz
+        </p>
+        <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <span aria-hidden="true">·</span>
+        <a href="#">Terms</a>
+        <span aria-hidden="true">·</span>
+        <a href="#">Cookies</a>
+        </div>
+        <!-- Back to top -->
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        </button>
+    </div>
+
+    </footer>
+    <!-- END FOOTER -->
+
+  <!-- Swiper.js -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <!-- Main JS -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
